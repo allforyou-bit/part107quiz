@@ -20,7 +20,7 @@ without running the quiz. The bank was re-audited against current rules on
 2026-09-26; questions that failed (wrong key, two defensible answers, outdated
 premise, ambiguous stem) were removed rather than patched.
 
-## Part 107 knowledge test facts (checked 2026-09-26)
+## Part 107 knowledge test facts (checked 2026-12-19)
 
 - Format: 60 scored multiple-choice questions plus 5 unscored validation
   questions, 120 minutes in total, at a PSI testing center. Pass mark 70% of
@@ -36,18 +36,38 @@ premise, ambiguous stem) were removed rather than patched.
   the UAG test from current VFR charts that are not in the testing supplement
   (Airman Testing Community Advisory, September 2026 Special Edition). The
   October 2026 edition (p. 6) says the UAG test began featuring these questions
-  as of October 26, 2026. The supplement itself is FAA-CT-8080-2H; the October 2026
-  edition says candidates keep access to it until a removal date is set, and
-  none has been set yet.
-- Pass rate for the initial test, from FAA airman knowledge test statistics:
-  82.96% in 2025 and 84.20% in 2024, down from above 92% in 2017-2020.
+  as of October 26, 2026, and the November 2026 Special Edition repeats it. The
+  supplement itself is FAA-CT-8080-2H; the November 2026 edition says
+  candidates keep access to it until a removal date is set, and none has been
+  set yet.
+- Test fee: $175, per the FAQ on PSI's FAA testing portal (faa.psiexams.com),
+  read 2026-12-19. Minimum age to take the UAG test is 14 (FAA Airman
+  Knowledge Testing Matrix, revised September 25, 2026); minimum age for the
+  certificate is 16 (14 CFR 107.61).
+- PSI moves to a new testing platform on January 26, 2027; scheduling and
+  testing are unavailable January 23-25, 2027 (FAA Airman Testing Community
+  Advisory, November 2026 Special Edition, pp. 4-5).
+- Pass rate for the initial test, from the FAA's yearly airman knowledge test
+  reports: 82.96% of 73,914 UAG tests in 2025 and 84.20% of 67,576 in 2024,
+  down from above 92% each year in 2017-2020. In each FAA "Frequently Missed
+  ACS Codes" report from CY2024 Q2 to CY2025 Q2, the one UAG code listed is
+  UA.I.E.K13, Declaration of Compliance (Operations Over People), at 75.87% to
+  78.58% missed. All years and report links:
+  https://part107quiz.com/part-107-test-statistics.html
 - Retesting after a failure requires a 14-day wait (PSI bulletin).
 - Staying current: to exercise the certificate you must have passed the
   initial test or completed the FAA's free online recurrent training within
   the previous 24 calendar months (14 CFR 107.65).
-- Part 107 waiver applications now go through the FAA's Aviation Safety Hub;
-  airspace authorizations still go through LAANC or FAA DroneZone.
+- Part 107 waiver applications now go through the FAA's Aviation Integrated
+  Safety (AIS) Services portal (FAA Part 107 Waivers page, read 2026-12-19);
+  airspace authorizations still go through LAANC or FAADroneZone.
 - NOTAM stands for "Notice to Airmen" again since February 10, 2025.
+
+## Reference pages
+
+- [Part 107 numbers cheat sheet](https://part107quiz.com/part107-numbers-cheat-sheet.html): every number on the test in one table, each cited to its 14 CFR section or FAA/PSI document and checked 2026-12-19. 400 ft AGL (or 400 ft above a structure within 400 ft of it, 107.51(b)); 87 knots / 100 mph groundspeed (107.51(a)); 3 SM visibility (107.51(c)); 500 ft below and 2,000 ft horizontally from clouds (107.51(d)); under 55 lb (107.3); civil twilight 30 minutes and anti-collision lights visible 3 SM (107.29); accident report within 10 calendar days for serious injury, loss of consciousness or property damage over $500 (107.9); registration $5 for 3 years (48.30, 48.100); Remote ID since September 16, 2023 (89.105); certificate at 16 (107.61), recency 24 calendar months (107.65), retest wait 14 days (107.71); operations-over-people thresholds 0.55 lb, 11 ft-lb, 25 ft-lb (107.110-107.130).
+- [Part 107 test pass rate and statistics by year](https://part107quiz.com/part-107-test-statistics.html): UAG test volume, pass rate and average score for every year 2016-2025 from the FAA's annual reports (with links to each PDF), the retired recurrent test (UGR, 2018-2021), and the FAA's most-missed UAG ACS code.
+- [For instructors](https://part107quiz.com/for-instructors.html): what is free for classes (mock exam, 173 topic questions with written answers, 25 chart image questions, 50-question PDF), copy-paste link lists for an LMS or library guide, and the attribution line. Classroom use of the free materials is allowed with attribution.
 
 ## Practice pages (free, no account)
 
@@ -99,9 +119,9 @@ premise, ambiguous stem) were removed rather than patched.
 ## Paid option
 
 An optional [Premium Pack](https://part107quiz.com/premium.html) (CA$29, PDF,
-edition v1.2 of October 6, 2026) adds five non-repeating 60-question mock
-exams, a 385-question study bank (the 173 free questions plus 212 more) and 56
-image-based questions on excerpts of FAA sectional charts (September 3, 2026
+edition v1.3 of November 22, 2026) has a 385-question study bank (the 173 free
+questions plus 212 more), five non-repeating 60-question mock exams drawn from
+that bank (not extra questions), and 56 image-based questions on excerpts of FAA sectional charts (September 3, 2026
 editions): the 25 free chart questions plus 31 more. The chart questions are
 the site's own practice in the image-based format the FAA announced for
 October 26, 2026, not actual FAA test questions. Every practice test,

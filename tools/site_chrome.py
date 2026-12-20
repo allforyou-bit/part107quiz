@@ -49,6 +49,8 @@ FOOT_COLS = [
         ("study-guide/", "Study guide", None),
         ("study-guide/how-to-get-part-107-license.html", "How to get your certificate", None),
         ("free-mock-exam-pdf.html", "Free 50-question PDF", None),
+        ("part107-numbers-cheat-sheet.html", "Part 107 numbers cheat sheet", None),
+        ("part-107-test-statistics.html", "Part 107 pass rates by year", None),
         ("premium.html", "Part 107 Premium Pack", "footer_premium"),
         ("canada-drone-pilot-exam.html", "Canada drone pilot exam", None),
         ("private-pilot-knowledge-test.html", "Private pilot (PAR) test", None),
@@ -57,6 +59,7 @@ FOOT_COLS = [
     ("Site", [
         ("", "Home", None),
         ("about.html", "About", None),
+        ("for-instructors.html", "For instructors", None),
         ("contact.html", "Contact", None),
         ("privacy.html", "Privacy", None),
         ("terms.html", "Terms", None),
