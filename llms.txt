@@ -105,6 +105,7 @@ premise, ambiguous stem) were removed rather than patched.
 
 - [What is Part 107?](https://part107quiz.com/study-guide/what-is-part-107.html)
 - [How to get your Part 107 license](https://part107quiz.com/study-guide/how-to-get-part-107-license.html)
+- [Part 107 renewal and recurrent training](https://part107quiz.com/study-guide/part-107-renewal-recurrent-training.html): the certificate does not expire (FAA FAQ); currency under 14 CFR 107.65 needs the initial test or recurrent training within the previous 24 calendar months, counted to the last day of the 24th month (AC 107-2A). Free FAASafety.gov course ALC-677 for any certificate holder, including lapsed ones (no retest); ALC-515 for Part 61 pilots with a current flight review. Keep the completion certificate as proof; the in-person recurrent test was replaced by online training in 2021 (86 FR 4314). Checked 2026-12-22.
 - [Part 107 test cost and pass rate](https://part107quiz.com/study-guide/part-107-cost-and-pass-rate.html)
 - [Airspace classes explained](https://part107quiz.com/study-guide/airspace-classes-explained.html)
 - [How to read a sectional chart](https://part107quiz.com/study-guide/how-to-read-a-sectional-chart.html)
