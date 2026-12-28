@@ -20,7 +20,7 @@ without running the quiz. The bank was re-audited against current rules on
 2026-09-26; questions that failed (wrong key, two defensible answers, outdated
 premise, ambiguous stem) were removed rather than patched.
 
-## Part 107 knowledge test facts (checked 2026-12-19)
+## Part 107 knowledge test facts (checked 2026-12-28)
 
 - Format: 60 scored multiple-choice questions plus 5 unscored validation
   questions, 120 minutes in total, at a PSI testing center. Pass mark 70% of
@@ -41,7 +41,7 @@ premise, ambiguous stem) were removed rather than patched.
   candidates keep access to it until a removal date is set, and none has been
   set yet.
 - Test fee: $175, per the FAQ on PSI's FAA testing portal (faa.psiexams.com),
-  read 2026-12-19. Minimum age to take the UAG test is 14 (FAA Airman
+  read 2026-12-28. Minimum age to take the UAG test is 14 (FAA Airman
   Knowledge Testing Matrix, revised September 25, 2026); minimum age for the
   certificate is 16 (14 CFR 107.61).
 - PSI moves to a new testing platform on January 26, 2027; scheduling and
@@ -59,7 +59,7 @@ premise, ambiguous stem) were removed rather than patched.
   initial test or completed the FAA's free online recurrent training within
   the previous 24 calendar months (14 CFR 107.65).
 - Part 107 waiver applications now go through the FAA's Aviation Integrated
-  Safety (AIS) Services portal (FAA Part 107 Waivers page, read 2026-12-19);
+  Safety (AIS) Services portal (FAA Part 107 Waivers page, read 2026-12-28);
   airspace authorizations still go through LAANC or FAADroneZone.
 - NOTAM stands for "Notice to Airmen" again since February 10, 2025.
 
