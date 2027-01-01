@@ -43,6 +43,7 @@ FOOT_COLS = [
         ("weather.html", "Weather", None),
         ("operations.html", "Operations", None),
         ("chart-image-practice.html", "Sectional chart images", None),
+        ("sectional-chart-symbols-quiz.html", "Sectional symbols quiz", None),
         ("airspace-simulator.html", "Airspace simulator", None),
         ("metar-taf-decoder.html", "METAR &amp; TAF decoder", None),
     ]),

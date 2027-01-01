@@ -136,7 +136,7 @@ for hf in html_files:
     base = os.path.dirname(hf)
     txt = open(hf, encoding="utf-8").read()
     for attr, target in re.findall(r'(?:href|src)="([^"#]+?)(#[^"]*)?"', txt):
-        t = attr
+        t = attr.split("?")[0]  # ./file.js?v=1 is the file ./file.js
         if t.startswith(("http", "data:", "mailto:", "//")):
             continue
         if "' + " in t or " + '" in t:  # a JS string being built in a script, not a link in the page

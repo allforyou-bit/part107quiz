@@ -129,7 +129,7 @@ def retarget_counts(html, topic, n):
     # joined by "&amp;" ("38 Free Airspace &amp; Sectional Chart Questions").
     html = re.sub(r'(\d+)(\s+Free\s+(?:[A-Z][A-Za-z]*\s+(?:&amp;\s+)?)*Questions)',
                   lambda m: str(n) + m.group(2), html)
-    html = re.sub(r'(?<![\d,])(\d+)(\s*(?:-|\s)question(?:s)?\b)',
+    html = re.sub(r'(?<![\d,])(\d+)(\s*(?:-|\s)question(?:s)?\b)(?! study bank)',
                   lambda m: (m.group(0) if m.group(1) in ("60", "50", "160", "300")
                              else str(n) + m.group(2)), html)
     html = re.sub(r'\b(\d+) questions on ', lambda m: "%d questions on " % n, html)
