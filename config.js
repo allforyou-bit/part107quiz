@@ -27,7 +27,7 @@ window.P107_CONFIG = {
   },
   products: {
     /* Premium Pack v1.3 (5 mock exams + 385-question bank + 56 chart image
-       questions, CA$29; Ko-fi file v1.3 since 2026-11-22, v1.2 2026-10-06).
+       questions, CA$29; Ko-fi file v1.3.1 since 2027-01-01, v1.3 2026-11-22, v1.2 2026-10-06).
        Paste the Ko-fi/Payhip product URL to open the store —
        premium.html shows "coming soon" until this is set. */
     premiumUrl: "https://ko-fi.com/s/b74b8f7ec3"

@@ -124,7 +124,7 @@ premise, ambiguous stem) were removed rather than patched.
 ## Paid option
 
 An optional [Premium Pack](https://part107quiz.com/premium.html) (CA$29, PDF,
-edition v1.3 of November 22, 2026) has a 385-question study bank (the 173 free
+edition v1.3.1 of January 1, 2027) has a 385-question study bank (the 173 free
 questions plus 212 more), five non-repeating 60-question mock exams drawn from
 that bank (not extra questions), and 56 image-based questions on excerpts of FAA sectional charts (September 3, 2026
 editions): the 25 free chart questions plus 31 more. The chart questions are
