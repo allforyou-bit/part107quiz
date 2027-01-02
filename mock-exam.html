@@ -13,13 +13,14 @@
 <script src="./track.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Part 107 Practice Test: Timed 60-Question Mock Exam (2027)</title>
-<meta name="description" content="Free full-length FAA Part 107 mock exam: 60 questions, 120-minute timer, current FAA area weighting, and a per-area score breakdown with explanations.">
+<meta name="description" content="Free full-length FAA Part 107 mock exam: 60 three-choice questions, 6 on sectional chart images, 120-minute timer, FAA area weighting and a score for each area.">
 <link rel="canonical" href="https://part107quiz.com/mock-exam.html">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=20270101">
 <script src="./config.js" defer></script>
 <script src="./bank.js"></script>
-<script src="./quiz.js" defer></script>
+<script src="./chart-bank.js"></script>
+<script src="./quiz.js?v=20270101" defer></script>
 <script>window.QUIZ_PAGE = { mode: "mock", base: ".", title: "Part 107 Mock Exam — Full 60-Question Simulation" };</script>
 </head>
 <body>
@@ -40,7 +41,7 @@
     <h1 style="color: var(--navy); font-size: 1.6rem;">Part 107 Mock Exam</h1>
   </div>
   <div class="narrow mock-intro" style="margin: 8px auto 0;">
-    <p style="color: var(--muted); margin: 0;">Close to test day: <strong>60 questions</strong> drawn with the FAA's current area weighting (Regulations 48%, Airspace 20%, Weather 5%, Loading &amp; Performance 2%, Operations 25%), a <strong>120-minute countdown</strong>, and no feedback until you finish — then a full per-area breakdown and explanations for every miss. A fresh question mix is drawn each attempt.</p>
+    <p style="color: var(--muted); margin: 0;">Close to test day: <strong>60 questions</strong> drawn with the FAA's current area weighting (Regulations 48%, Airspace 20%, Weather 5%, Loading &amp; Performance 2%, Operations 25%), <strong>three answer choices</strong> each, <strong>six questions on sectional chart images</strong>, a <strong>120-minute countdown</strong>, and no feedback until you submit. Flag questions, go back and change answers as you go — then a full per-area breakdown and explanations for every miss. A fresh question mix is drawn each attempt.</p>
   </div>
   <div id="quiz-root"></div>
   <div class="narrow" style="margin: 0 auto 40px;">
@@ -58,7 +59,7 @@
 <section class="qa-archive" id="exam-blueprint">
   <div class="container narrow">
     <h2>What the real Part 107 exam actually looks like</h2>
-    <p class="qa-lede">The Unmanned Aircraft General &mdash; Small (UAG) knowledge test is 60 multiple-choice questions in 120 minutes, taken in person at a PSI testing center. There is no penalty for guessing, the pass mark is 70% &mdash; 42 correct out of 60 &mdash; and you get your result before you leave the building. This simulation mirrors that structure: 60 scored questions, the 120-minute limit, the 70% pass mark and the FAA's current area weighting.</p>
+    <p class="qa-lede">The Unmanned Aircraft General &mdash; Small (UAG) knowledge test is 60 multiple-choice questions in 120 minutes, taken in person at a PSI testing center. There is no penalty for guessing, the pass mark is 70% &mdash; 42 correct out of 60 &mdash; and you get your result before you leave the building. This simulation mirrors that structure: 60 scored questions with three choices each, the 120-minute limit, the 70% pass mark and the FAA's current area weighting.</p>
 
     <h3>The five knowledge areas and what each is worth</h3>
     <p>The FAA's testing vendor, PSI, publishes how heavily each area is weighted (UAG Applicant Information Bulletin, effective September 29, 2025), and the FAA points candidates to that bulletin in place of the older blueprint printed in the Remote Pilot ACS. They are also the single most useful thing to know before you decide where to spend your study time.</p>
@@ -79,8 +80,11 @@
     <h3>Operations is a quarter of the exam, and it is not common sense</h3>
     <p>Read the table again. Operations is a quarter of your scored questions (25%), second only to Regulations at 48%. It is also easy to under-study, because it looks like common sense: aeronautical decision making, the five hazardous attitudes and their antidotes, crew resource management, fitness for flight, radio phraseology, and emergency procedures. That resemblance to common sense is the trap. These questions are written so that two options both sound sensible and only one matches the FAA's published doctrine. Answer as the handbook would, not as you would.</p>
 
-    <h3>Why our drills give four choices when the real test gives three</h3>
-    <p>The live FAA exam presents three answer choices per question. Ours present four. That is deliberate: a fourth plausible distractor cuts the odds of a blind guess from one in three to one in four, so your practice score reflects what you actually know rather than what you got away with. If you are consistently clearing 85% here, the real paper's three-choice format works in your favour, not against you.</p>
+    <h3>Chart image questions in this mock</h3>
+    <p>The FAA says that since October 26, 2026 the test has included questions on images from current sectional charts. Six of the 60 questions here show an excerpt of a real FAA sectional: four count toward Airspace and two, about airports, toward Operations. The FAA has not published how many image questions a test contains, so six is our number, not the FAA's. They are drawn from our <a href="./chart-image-practice.html">25 chart image questions</a>, so do the mock first if you want to see them cold.</p>
+
+    <h3>Three choices here, four in the topic drills</h3>
+    <p>The live FAA exam presents three answer choices per question, and since January 1, 2027 so does this mock. The topic drills keep four: a fourth plausible choice cuts the odds of a blind guess from one in three to one in four. Expect a slightly higher score here than on the drills for the same knowledge, and do not compare this mock with a score from before that date.</p>
 
     <h3>How to use this simulation</h3>
     <p>Run it cold the first time &mdash; timer on, notes away, no pausing. The score matters less than the per-area breakdown you get at the end, because that breakdown is your study plan. Whatever area comes back weakest, read its <a href="./study-guide/">study guide</a>, work through that topic's full written question set, then draw a fresh 60.</p>

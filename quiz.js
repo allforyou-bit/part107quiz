@@ -2,11 +2,16 @@
    Part 107 Quiz — shared quiz engine
    Reads:
      window.P107_BANK  (bank.js — full question bank, topic-tagged)
+     window.P107_CHARTS (chart-bank.js, mock page only: chart image questions)
      window.QUIZ_PAGE  (set inline per page):
        { mode: "topic", topics: ["regulations"], title: "..." }
        { mode: "mock",  title: "..." }   // 60-Q weighted, 120-min timer
    Renders into #quiz-root.
    Options are re-shuffled every attempt (no positional memorization).
+   The mock runs like the test (2027-01-01): three choices per question, some
+   questions on sectional chart images, flags, moving back and forth, changing
+   answers, and a review list before the exam is submitted. Topic tests keep
+   four choices and instant feedback.
    ============================================================ */
 (function () {
   "use strict";
@@ -33,6 +38,10 @@
     "loading-performance": "IV", "operations": "V", "night-operations": "V"
   };
   var MOCK_MINUTES = 120;
+  /* Chart image questions inside the 29/12/3/1/15 plan, not on top of it.
+     The FAA has not published how many its test uses: six is our choice, and
+     mock-exam.html says so. */
+  var MOCK_CHARTS = { "II": 4, "V": 2 };
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -60,11 +69,23 @@
     if (page.mode === "mock") {
       qs = [];
       var used = {};
+      /* charts first, in every area, so that a text question which asks the
+         same thing as a drawn chart question (q.clash) stays out */
+      var charts = window.P107_CHARTS || [], picsOf = {};
       MOCK_PLAN.forEach(function (plan) {
+        picsOf[plan.acs] = shuffle(charts.filter(function (q) { return q.acs === plan.acs; }))
+          .slice(0, MOCK_CHARTS[plan.acs] || 0);
+        picsOf[plan.acs].forEach(function (q) {
+          qs.push(q);
+          (q.clash || []).forEach(function (id) { used[id] = 1; });
+        });
+      });
+      MOCK_PLAN.forEach(function (plan) {
+        var pics = picsOf[plan.acs];
         var pool = shuffle(bank.filter(function (q) {
           return acsOf(q) === plan.acs && !used[q.id];
         }));
-        pool.slice(0, plan.n).forEach(function (q) { used[q.id] = 1; qs.push(q); });
+        pool.slice(0, plan.n - pics.length).forEach(function (q) { used[q.id] = 1; qs.push(q); });
       });
       /* backfill if any pool ran short */
       if (qs.length < 60) {
@@ -79,19 +100,25 @@
     }
     /* per-attempt option shuffle, remap answer index */
     return qs.map(function (q) {
-      var idx = shuffle([0, 1, 2, 3]);
+      var idx = shuffle(q.options.map(function (o, k) { return k; }));
+      if (page.mode === "mock" && idx.length > 3) {
+        /* three choices, like the test: leave out one wrong one at random */
+        var drop = idx.filter(function (k) { return k !== q.answer; })[0];
+        idx = idx.filter(function (k) { return k !== drop; });
+      }
       return {
         id: q.id, topic: q.topic, area: areaOf(q),
         q: q.q,
         options: idx.map(function (k) { return q.options[k]; }),
         answer: idx.indexOf(q.answer),
-        exp: q.exp, ref: q.ref
+        exp: q.exp, ref: q.ref,
+        img: q.img, w: q.w, h: q.h, alt: q.alt, cap: q.cap
       };
     });
   }
 
   /* ---------- state ---------- */
-  var root, page, set, cur, picks, feedbackMode, timerId, deadline;
+  var root, page, set, cur, picks, flags, running = false, feedbackMode, timerId, deadline;
 
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -100,10 +127,35 @@
     return e;
   }
 
+  /* chart excerpt of an image question; opens full size in a new tab, so the
+     exam and its clock stay where they are */
+  function figure(q, n) {
+    var f = el("figure", "quiz-fig"), a = el("a"), im = el("img");
+    var src = (page.base || ".") + "/" + q.img;
+    a.href = src;
+    a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", "Open the question " + n + " chart excerpt full size");
+    im.src = src; im.width = q.w; im.height = q.h; im.alt = q.alt;
+    a.appendChild(im); f.appendChild(a);
+    f.appendChild(el("figcaption", null, q.cap + " Tap or click the chart to open it full size."));
+    return f;
+  }
+
   function letter(i) { return ["A", "B", "C", "D"][i]; }
 
   function storageKey() {
     return "p107-best-" + (page.mode === "mock" ? "mock" : page.topics.join("-"));
+  }
+
+  /* A double click must not act twice: each click replaces the screen, and
+     the second one landed on whatever came up in its place - a skipped
+     question, or after Submit the Ko-fi button, which lost the whole result.
+     Mouse and touch clicks within half a second of a new screen are ignored;
+     keyboard clicks (detail 0) are not. */
+  var shownAt = 0;
+  function guardClicks(e) {
+    var since = Date.now() - shownAt;
+    if (e.detail > 0 && since >= 0 && since < 500) { e.preventDefault(); e.stopPropagation(); }
   }
 
   /* ---------- screen position ---------- */
@@ -119,7 +171,9 @@
     var hdr = document.querySelector(".site-header");
     var off = hdr ? hdr.getBoundingClientRect().height : 0;
     var y = root.getBoundingClientRect().top + (window.pageYOffset || 0) - off - 12;
-    try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { window.scrollTo(0, y); }
+    shownAt = Date.now();
+    /* the mock jumps: a tap on a screen that is still gliding can miss */
+    try { window.scrollTo({ top: y, behavior: page.mode === "mock" ? "instant" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
   }
 
   /* The analytics notice (#cookieBanner) is fixed to the bottom of the screen,
@@ -142,8 +196,9 @@
     var best = null;
     try { best = localStorage.getItem(storageKey()); } catch (e) {}
     shell.appendChild(el("h2", null, page.title));
+    var pics = set.filter(function (q) { return q.img; }).length;
     var info = page.mode === "mock"
-      ? "60 questions &middot; " + MOCK_MINUTES + "-minute timer &middot; current FAA area weighting &middot; pass mark " + PASS_PCT + "%"
+      ? "60 questions, 3 choices each &middot; " + MOCK_MINUTES + "-minute timer &middot; " + (pics ? pics + " on sectional chart images &middot; " : "") + "current FAA area weighting &middot; pass mark " + PASS_PCT + "%"
       : n + " questions &middot; instant feedback with explanations &middot; pass mark " + PASS_PCT + "%";
     shell.appendChild(el("p", "quiz-note", info + (best ? " &middot; Your best: <strong>" + best + "%</strong>" : "")));
     var acts = el("div", "quiz-actions");
@@ -151,6 +206,7 @@
     b.onclick = start;
     acts.appendChild(b);
     shell.appendChild(acts);
+    if (page.mode === "mock") shell.appendChild(el("p", "quiz-note", "Skip a question, flag it, go back and change answers until you submit or time runs out. Keep this page open: closing or reloading it ends the attempt."));
     shell.appendChild(el("p", "quiz-note", "Free forever. No sign-up needed. Answer choices are shuffled on every attempt so you learn the concept, not the letter position."));
     root.appendChild(shell);
   }
@@ -159,8 +215,11 @@
     hideNotice();
     set = buildQuestionSet(page, window.P107_BANK);
     cur = 0; picks = new Array(set.length).fill(null);
+    flags = new Array(set.length).fill(false);
     feedbackMode = page.mode !== "mock";
     if (page.mode === "mock") {
+      running = true;
+      if (timerId) clearInterval(timerId);
       deadline = Date.now() + MOCK_MINUTES * 60 * 1000;
       timerId = setInterval(tick, 1000);
     }
@@ -181,6 +240,7 @@
   function renderQ() {
     root.innerHTML = "";
     var q = set[cur];
+    var mock = page.mode === "mock";
     var shell = el("div", "quiz-shell");
 
     var top = el("div", "quiz-topbar");
@@ -195,16 +255,22 @@
     shell.appendChild(top);
 
     var prog = el("div", "progress"); var bar = el("div");
-    bar.style.width = ((cur) / set.length * 100).toFixed(1) + "%";
+    bar.style.width = ((mock ? answered() : cur) / set.length * 100).toFixed(1) + "%";
     prog.appendChild(bar); shell.appendChild(prog);
 
-    shell.appendChild(el("div", "qtext", q.q));
+    if (q.img) shell.appendChild(figure(q, cur + 1));
+    var qt = el("div", "qtext", q.q);
+    shell.appendChild(qt);
 
     var opts = el("div", "opts");
     q.options.forEach(function (o, i) {
       var b = el("button", "opt");
       b.appendChild(el("span", "letter", letter(i) + "."));
       b.appendChild(el("span", null, o));
+      if (mock) {
+        b.setAttribute("aria-pressed", picks[cur] === i ? "true" : "false");
+        if (picks[cur] === i) b.classList.add("sel");
+      }
       b.onclick = function () { pick(i, b, opts); };
       opts.appendChild(b);
     });
@@ -213,7 +279,87 @@
     var acts = el("div", "quiz-actions");
     acts.id = "q-acts";
     shell.appendChild(acts);
+    if (mock) {
+      mockActions(acts);
+      qt.tabIndex = -1;
+    }
     root.appendChild(shell);
+    if (mock) {
+      tick();
+      if (!running) return; /* time ran out on this very step */
+      focusQuietly(qt);
+      var nx = set[cur + 1];
+      if (nx && nx.img) { new Image().src = (page.base || ".") + "/" + nx.img; }
+    }
+    toQuiz();
+  }
+
+  /* ---------- mock exam: move around, flag, review, submit ---------- */
+  function answered() {
+    return picks.filter(function (p) { return p !== null; }).length;
+  }
+
+  function focusQuietly(node) {
+    try { node.focus({ preventScroll: true }); } catch (e) { /* old browser: leave focus */ }
+  }
+
+  function button(cls, label, fn) {
+    var b = el("button", "btn " + cls, label);
+    b.type = "button"; b.onclick = fn;
+    return b;
+  }
+
+  function mockActions(acts) {
+    acts.classList.add("mock-acts");
+    var back = button("btn-outline", "Back", function () { cur--; renderQ(); });
+    back.disabled = cur === 0;
+    acts.appendChild(back);
+    var fl = button("btn-outline mock-flag", "", function () { flags[cur] = !flags[cur]; paint(); });
+    function paint() {
+      fl.textContent = flags[cur] ? "Flagged" : "Flag";
+      fl.setAttribute("aria-pressed", flags[cur] ? "true" : "false");
+    }
+    paint();
+    acts.appendChild(fl);
+    acts.appendChild(button("btn-outline", "Review", renderReview));
+    acts.appendChild(button("btn-blue", cur === set.length - 1 ? "Review and submit" : "Next", next));
+  }
+
+  function renderReview() {
+    root.innerHTML = "";
+    var shell = el("div", "quiz-shell");
+    var top = el("div", "quiz-topbar");
+    top.appendChild(el("span", "qcount", "Review"));
+    var t = el("span", "qtimer", "--:--");
+    t.id = "qtimer";
+    top.appendChild(t);
+    shell.appendChild(top);
+    var left = set.length - answered();
+    var nf = flags.filter(function (f) { return f; }).length;
+    var h = el("h2", null, answered() + " of " + set.length + " answered");
+    h.tabIndex = -1;
+    shell.appendChild(h);
+    shell.appendChild(el("p", "quiz-note", (left
+      ? left + " still unanswered. An unanswered question counts as wrong here, so a guess costs nothing. "
+      : "Every question has an answer. ") + nf + " flagged. Choose a number to go to that question."));
+    var grid = el("div", "mock-grid");
+    set.forEach(function (q, k) {
+      var c = el("button", "mock-cell" + (picks[k] !== null ? " done" : "") + (flags[k] ? " flag" : ""), String(k + 1));
+      c.type = "button";
+      c.setAttribute("aria-label", "Question " + (k + 1) + (picks[k] !== null ? ", answered" : ", not answered") + (flags[k] ? ", flagged" : ""));
+      c.onclick = function () { cur = k; renderQ(); };
+      grid.appendChild(c);
+    });
+    shell.appendChild(grid);
+    shell.appendChild(el("p", "mock-key", '<span><i class="mock-cell done"></i> answered</span> <span><i class="mock-cell"></i> not answered</span> <span><i class="mock-cell flag"></i> flagged</span>'));
+    var acts = el("div", "quiz-actions");
+    acts.appendChild(button("btn-outline", "Back to question " + (cur + 1), renderQ));
+    acts.appendChild(button("btn-blue", left ? "Submit with " + left + " unanswered" : "Submit exam", finish));
+    shell.appendChild(acts);
+    root.appendChild(shell);
+    tick();
+    if (!running) return;
+    focusQuietly(h);
     toQuiz();
   }
 
@@ -239,24 +385,24 @@
     } else {
       picks[cur] = i;
       var bs = optsEl.querySelectorAll(".opt");
-      bs.forEach(function (b) { b.classList.remove("sel"); });
+      bs.forEach(function (b) { b.classList.remove("sel"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("sel");
-      var acts2 = document.getElementById("q-acts");
-      if (!acts2.firstChild) {
-        var nb2 = el("button", "btn btn-blue", cur === set.length - 1 ? "Finish Exam" : "Next Question");
-        nb2.onclick = next;
-        acts2.appendChild(nb2);
-      }
+      btn.setAttribute("aria-pressed", "true");
+      root.querySelector(".progress > div").style.width = (answered() / set.length * 100).toFixed(1) + "%";
     }
   }
 
   function next() {
-    if (cur === set.length - 1) { finish(); return; }
+    if (cur === set.length - 1) {
+      if (page.mode === "mock") renderReview(); else finish();
+      return;
+    }
     cur++; renderQ();
   }
 
   function finish() {
     if (timerId) clearInterval(timerId);
+    running = false;
     var right = 0, byArea = {};
     set.forEach(function (q, k) {
       var a = byArea[q.area] || { n: 0, ok: 0 };
@@ -281,6 +427,13 @@
     shell.appendChild(ring);
 
     var bd = el("div", "breakdown");
+    var pics = set.filter(function (q) { return q.img; });
+    if (pics.length) {
+      byArea["Chart image questions (already counted above)"] = {
+        n: pics.length,
+        ok: set.filter(function (q, k) { return q.img && picks[k] === q.answer; }).length
+      };
+    }
     Object.keys(byArea).forEach(function (area) {
       var a = byArea[area];
       var row = el("div", "row");
@@ -384,6 +537,7 @@
       shell.appendChild(el("h3", null, "Review your " + wrong.length + " missed question" + (wrong.length > 1 ? "s" : "")));
       wrong.forEach(function (w) {
         var it = el("div", "review-item");
+        if (w.q.img) it.appendChild(figure(w.q, set.indexOf(w.q) + 1));
         it.appendChild(el("div", "rq", w.q.q));
         if (w.you !== null && w.you !== undefined) {
           it.appendChild(el("div", "ra you", "Your answer: " + letter(w.you) + ". " + w.q.options[w.you]));
@@ -391,7 +545,7 @@
           it.appendChild(el("div", "ra you", "Your answer: (not answered)"));
         }
         it.appendChild(el("div", "ra key", "Correct: " + letter(w.q.answer) + ". " + w.q.options[w.q.answer]));
-        it.appendChild(el("div", "rx", w.q.exp + " — " + w.q.ref));
+        it.appendChild(el("div", "rx", w.q.exp + (w.q.ref ? " — " + w.q.ref : "")));
         shell.appendChild(it);
       });
     }
@@ -414,6 +568,10 @@
       } }));
     } catch (e) { /* analytics must never break the quiz */ }
 
+    if (page.mode === "mock") {
+      ring.tabIndex = -1;
+      focusQuietly(ring); /* a screen reader hears the score, also on a timeout */
+    }
     toQuiz();
   }
 
@@ -422,7 +580,14 @@
     root = document.getElementById("quiz-root");
     page = window.QUIZ_PAGE;
     if (!root || !page || !window.P107_BANK) return;
+    root.addEventListener("click", guardClicks, true);
     set = buildQuestionSet(page, window.P107_BANK); /* for count on start screen */
+    if (page.mode === "mock") {
+      /* the attempt lives only in this page: ask before a reload loses it */
+      window.addEventListener("beforeunload", function (e) {
+        if (running && answered()) { e.preventDefault(); e.returnValue = ""; }
+      });
+    }
     renderStart();
   });
 })();

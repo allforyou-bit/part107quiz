@@ -152,6 +152,11 @@ for hf in html_files:
         if not os.path.exists(p):
             fail(f"{os.path.relpath(hf, ROOT)}: broken local link -> {t}")
 
+# ---- chart-bank.js is generated from chart-image-practice.html ----
+import subprocess
+if subprocess.run([sys.executable, "-X", "utf8", os.path.join(ROOT, "tools", "build_chart_bank.py"), "--check"]).returncode:
+    fail("chart-bank.js does not match chart-image-practice.html")
+
 # ---- report ----
 print(f"bank: {total} questions across {len(counts)} topics")
 print(f"answer distribution A/B/C/D: {dist} "

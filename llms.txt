@@ -72,7 +72,7 @@ premise, ambiguous stem) were removed rather than patched.
 
 ## Practice pages (free, no account)
 
-- [Full 60-question mock exam](https://part107quiz.com/mock-exam.html): 120-minute timer, drawn 29/12/3/1/15 by ACS area to match the current weighting, per-area score at the end.
+- [Full 60-question mock exam](https://part107quiz.com/mock-exam.html): three choices per question, six questions on sectional chart images, 120-minute timer, flag and review, drawn 29/12/3/1/15 by ACS area to match the current weighting, per-area score at the end.
 - [Regulations](https://part107quiz.com/regulations.html) — 37 questions
 - [Airspace and sectional charts](https://part107quiz.com/airspace.html) — 38 questions
 - [Sectional chart symbols quiz and lat/long practice](https://part107quiz.com/sectional-chart-symbols-quiz.html): tap a made-up sectional chart to read each symbol, airport data block, tower height and the latitude and longitude of any point; a searchable list of sectional symbols with their meaning (after the FAA Aeronautical Chart Users' Guide); seeded 10-question sets a class can share or print. Runs in the browser.
